@@ -1,0 +1,4 @@
+*.onnx binary
+*.ort binary
+*.aar binary
+*.so binary
