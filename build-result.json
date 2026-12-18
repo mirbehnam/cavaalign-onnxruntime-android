@@ -1,0 +1,40 @@
+{
+  "source_aar": "C:\\ort\\onnxruntime\\build\\Android\\MinSizeRel\\java\\build\\android\\outputs\\aar\\onnxruntime-release.aar",
+  "version": "1.20.1",
+  "commit": "5c1b7ccbff7e5141c1da7a9d963d660e5741c319",
+  "sizes": {
+    "aar_bytes": 1410321,
+    "libonnxruntime_so_bytes": 3227600,
+    "libonnxruntime4j_jni_so_bytes": 73432,
+    "ort_bytes": 15777504,
+    "config_bytes": 496
+  },
+  "sha256": {
+    "cavaalign.ort": "88d5ba584ef54001fcc9b549edf4d384544db0a4c10b870cf4e72eb5aed0b1a8",
+    "cavaalign.required_operators.config": "94dc0ab5cbc5d75e40f859c1e55b62dc01342b411d7823050b223b510545189e",
+    "onnxruntime-android-minimal.aar": "0aeb543a2ecf884fd1582cb0637866abcdf8ff2f7b422eae50bf9bd26d229e89"
+  },
+  "validation": {
+    "desktop_onnx_vs_ort_max_abs_error": 0.0,
+    "android_java_jni_load_and_inference": "PASS",
+    "unrequested_sin_operator_rejected": "PASS",
+    "android_vs_windows": {
+      "shape": [
+        1,
+        49,
+        29
+      ],
+      "out_lengths": 49,
+      "finite": true,
+      "max_abs_error_android_vs_windows": 0.15265464782714844,
+      "mean_abs_error_android_vs_windows": 0.027802109718322754,
+      "argmax_frames_agree": 49,
+      "total_frames": 49,
+      "max_probability_abs_error_android_vs_windows": 0.00035500526428222656,
+      "mean_probability_abs_error_android_vs_windows": 2.639603053466999e-06,
+      "android_full_1_20_1_reference": "Not available in official Maven Central metadata; no Android full-runtime parity claim."
+    },
+    "elf_machine": "AArch64",
+    "elf_load_segment_alignment_bytes": 16384
+  }
+}

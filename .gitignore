@@ -1,0 +1,4 @@
+# Temporary source and Python environments from initial build attempts
+/.tools/
+/.venv/
+/onnxruntime/
