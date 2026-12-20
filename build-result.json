@@ -1,40 +1,219 @@
 {
-  "source_aar": "C:\\ort\\onnxruntime\\build\\Android\\MinSizeRel\\java\\build\\android\\outputs\\aar\\onnxruntime-release.aar",
   "version": "1.20.1",
   "commit": "5c1b7ccbff7e5141c1da7a9d963d660e5741c319",
+  "built_date": "2026-12-21",
+  "abi": "arm64-v8a",
+  "android_api": 24,
+  "minimal_build": "extended",
+  "include_ops_by_config": "output/required_operators.config",
   "sizes": {
-    "aar_bytes": 1410321,
-    "libonnxruntime_so_bytes": 3227600,
+    "aar_bytes": 1512922,
+    "libonnxruntime_so_bytes": 3529408,
     "libonnxruntime4j_jni_so_bytes": 73432,
     "ort_bytes": 15777504,
-    "config_bytes": 496
+    "scnet_ort_bytes": 13379744,
+    "scnet_source_bytes": 12900277,
+    "previous_scnet_ort_bytes": 45796768,
+    "union_config_bytes": 699
   },
   "sha256": {
     "cavaalign.ort": "88d5ba584ef54001fcc9b549edf4d384544db0a4c10b870cf4e72eb5aed0b1a8",
     "cavaalign.required_operators.config": "94dc0ab5cbc5d75e40f859c1e55b62dc01342b411d7823050b223b510545189e",
-    "onnxruntime-android-minimal.aar": "0aeb543a2ecf884fd1582cb0637866abcdf8ff2f7b422eae50bf9bd26d229e89"
+    "libonnxruntime4j_jni.so": "534abc3ffd160f6f5273659381ee56d82d036c2e97f7500f58441351585df7ce",
+    "onnxruntime-android-minimal.aar": "bb82ccf18d87f9309de6817338d6aab796b81c6af6dceb94c1f37aad0024fa55",
+    "required_operators.config": "15aa946857605dcb2188f3eb9009b5aec57b6cc99ea15365c96140738a07f31f",
+    "scnet.int8.ort": "f617bde443cd2e442426153b2d7ed52faa820c8e89b5a4f3b68f3c03137a8130",
+    "scnet.int8.required_operators.config": "85bbb3227aa1efe360068b629bbaec74d2db85c3695d1573b4b6eaef2e55e115"
   },
-  "validation": {
-    "desktop_onnx_vs_ort_max_abs_error": 0.0,
-    "android_java_jni_load_and_inference": "PASS",
-    "unrequested_sin_operator_rejected": "PASS",
-    "android_vs_windows": {
-      "shape": [
-        1,
-        49,
-        29
-      ],
-      "out_lengths": 49,
-      "finite": true,
-      "max_abs_error_android_vs_windows": 0.15265464782714844,
-      "mean_abs_error_android_vs_windows": 0.027802109718322754,
-      "argmax_frames_agree": 49,
-      "total_frames": 49,
-      "max_probability_abs_error_android_vs_windows": 0.00035500526428222656,
-      "mean_probability_abs_error_android_vs_windows": 2.639603053466999e-06,
-      "android_full_1_20_1_reference": "Not available in official Maven Central metadata; no Android full-runtime parity claim."
+  "models": {
+    "cavaalign": {
+      "source": "cavaalign.onnx",
+      "ort": "output/cavaalign.ort",
+      "operators_config": "output/cavaalign.required_operators.config",
+      "inputs": {
+        "waveform": [
+          "batch",
+          "samples"
+        ],
+        "lengths": [
+          "batch"
+        ]
+      }
     },
-    "elf_machine": "AArch64",
-    "elf_load_segment_alignment_bytes": 16384
+    "scnet": {
+      "source": "scnet.int8.onnx",
+      "ort": "output/scnet.int8.ort",
+      "operators_config": "output/scnet.int8.required_operators.config",
+      "conversion_profile": "preserve INT8 weights; disable ConstantFolding and NchwcTransformer",
+      "inputs": {
+        "mix_spec": [
+          1,
+          4,
+          2049,
+          476
+        ]
+      },
+      "outputs": {
+        "stems_spec": [
+          1,
+          16,
+          2049,
+          476
+        ]
+      },
+      "conversion": {
+        "ort_bytes": 13379744,
+        "disabled_optimizers": [
+          "NchwcTransformer",
+          "ConstantFolding"
+        ],
+        "initializer_bytes_by_type": {
+          "FLOAT": 2231432,
+          "INT64": 1232,
+          "INT8": 10432512,
+          "FLOAT16": 171008
+        }
+      }
+    }
+  },
+  "operator_counts": {
+    "cavaalign": 37,
+    "scnet_compact": 23,
+    "union": 49
+  },
+  "native_libraries": [
+    {
+      "path": "jni/arm64-v8a/libonnxruntime.so",
+      "bytes": 3529408,
+      "alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "sha256": "009888ab1ebd8825220122863dee5b9eb2c8a08898910b7a9daae1f2c6d8774d"
+    },
+    {
+      "path": "jni/arm64-v8a/libonnxruntime4j_jni.so",
+      "bytes": 73432,
+      "alignments": [
+        16384,
+        16384
+      ],
+      "sha256": "534abc3ffd160f6f5273659381ee56d82d036c2e97f7500f58441351585df7ce"
+    }
+  ],
+  "validation": {
+    "desktop_original_onnx_vs_compact": {
+      "cases": [
+        {
+          "case": "gaussian",
+          "max_abs_error": 1.0151416063308716e-06,
+          "rmse": 2.6592374948403287e-08,
+          "relative_l2_error": 6.769402492973963e-06,
+          "numerical_snr_db": 103.3889932598457,
+          "allclose": "PASS"
+        },
+        {
+          "case": "silence",
+          "max_abs_error": 1.0747462511062622e-06,
+          "rmse": 2.410649933614024e-08,
+          "relative_l2_error": 1.1831697157153728e-05,
+          "numerical_snr_db": 98.53905910047385,
+          "allclose": "PASS"
+        },
+        {
+          "case": "stereo_tones",
+          "max_abs_error": 1.9073486328125e-06,
+          "rmse": 3.423498885662893e-08,
+          "relative_l2_error": 7.57112531470086e-07,
+          "numerical_snr_db": 122.41679130922306,
+          "allclose": "PASS"
+        }
+      ],
+      "threads": 4,
+      "load_seconds": {
+        "original_onnx": 0.28527200000098674,
+        "compact_ort": 0.08992640000360552
+      },
+      "timings_seconds": {
+        "original_onnx": [
+          2.620739300000423,
+          2.415926399997261,
+          2.481647200002044
+        ],
+        "compact_ort": [
+          2.571481099999801,
+          2.6100468000004184,
+          2.7646424999984447
+        ]
+      },
+      "median_seconds": {
+        "original_onnx": 2.481647200002044,
+        "compact_ort": 2.6100468000004184
+      },
+      "runtime_version": "1.20.1",
+      "compact_vs_original_time_ratio": 1.05173966710428
+    },
+    "android_expanded_ort_vs_compact": {
+      "expanded_load_seconds": 0.144702462,
+      "compact_load_seconds": 0.066665615,
+      "threads": 4,
+      "warmup_runs_per_model": 1,
+      "expanded_times_seconds": [
+        5.445402769,
+        5.122111308,
+        5.16820377
+      ],
+      "compact_times_seconds": [
+        5.408967077,
+        5.259751154,
+        5.230845616
+      ],
+      "cases": [
+        {
+          "case": "gaussian",
+          "max_abs_error": 1.3364478945732117e-06,
+          "rmse": 2.6615565890614293e-08,
+          "relative_l2_error": 6.775304964234135e-06,
+          "numerical_snr_db": 103.38142303843414,
+          "mismatched_values": 0,
+          "values": 15605184
+        },
+        {
+          "case": "silence",
+          "max_abs_error": 1.0896474123001099e-06,
+          "rmse": 2.41489484068782e-08,
+          "relative_l2_error": 1.1852530670459306e-05,
+          "numerical_snr_db": 98.5237782439194,
+          "mismatched_values": 0,
+          "values": 15605184
+        },
+        {
+          "case": "stereo_tones",
+          "max_abs_error": 1.9613653421401978e-06,
+          "rmse": 3.3983633136413386e-08,
+          "relative_l2_error": 7.515537661436212e-07,
+          "numerical_snr_db": 122.48079889091667,
+          "mismatched_values": 0,
+          "values": 15605184
+        }
+      ],
+      "median_seconds": {
+        "expanded_ort": 5.16820377,
+        "compact_ort": 5.259751154
+      },
+      "compact_vs_expanded_time_ratio": 1.0177135786579097,
+      "cavaalign_byte_identical_to_previous_android": true,
+      "unrequested_sin_rejected": true
+    },
+    "android_device": {
+      "model": "2412DPC0AG",
+      "android_api": 37,
+      "page_size_bytes": 4096
+    },
+    "elf_load_segment_alignment_bytes": 16384,
+    "zip_integrity": "PASS",
+    "operator_config_union": "PASS",
+    "cavaalign_model_bytes_unchanged": true
   }
 }
