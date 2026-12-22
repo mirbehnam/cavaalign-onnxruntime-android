@@ -2,3 +2,4 @@
 *.ort binary
 *.aar binary
 *.so binary
+output/mms-300m.int8.ort filter=lfs diff=lfs merge=lfs -text
